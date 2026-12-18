@@ -1,0 +1,62 @@
+/* shadcn code-block structural styles.
+   The upstream component expresses these as Tailwind v4 in-data-* / data-*
+   variants; this is the Tailwind 3 equivalent, driven by the same
+   data-slot / data-numbered / data-wrap attributes. */
+
+/* Size: "sm" (tool/trace output) keeps the compact fixed metrics; the
+   default size uses the fluid clamp font-size declared on the component. */
+[data-slot="code-block"][data-size="sm"] [data-slot="code-block-content"] {
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+}
+
+/* Line numbers: the code element is a 2-column grid (gutter + content), each
+   line spans both columns as a subgrid and renders its number via ::before. */
+[data-slot="code-block-content"][data-numbered] [data-slot="code-block-code"] {
+  grid-template-columns: auto 1fr;
+}
+
+[data-slot="code-block-content"][data-numbered] [data-slot="code-block-line"] {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: subgrid;
+  counter-increment: line;
+}
+
+[data-slot="code-block-content"][data-numbered]
+  [data-slot="code-block-line"]::before {
+  content: counter(line);
+  user-select: none;
+  text-align: right;
+  padding-right: 1rem;
+  color: hsl(var(--muted-foreground));
+  opacity: 0.6;
+}
+
+/* Wrapping: wrapped lines break instead of scrolling horizontally. */
+[data-slot="code-block-content"][data-wrap] {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+[data-slot="code-block-content"][data-wrap] [data-slot="code-block-code"] {
+  min-width: 0;
+}
+
+/* Floating actions: when CodeBlockActions is a direct child of CodeBlock
+   (no header), it overlays the top end of the block and shows on hover
+   and keyboard focus. */
+[data-slot="code-block"] > [data-slot="code-block-actions"] {
+  position: absolute;
+  z-index: 10;
+  top: 0.25rem;
+  inset-inline-end: 0.25rem;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+[data-slot="code-block"]:hover > [data-slot="code-block-actions"],
+[data-slot="code-block"]:focus-within > [data-slot="code-block-actions"] {
+  opacity: 1;
+}

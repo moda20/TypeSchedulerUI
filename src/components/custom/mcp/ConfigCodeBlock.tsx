@@ -15,6 +15,7 @@ import {
   CodeBlockTitle,
 } from "@/components/ui/code-block"
 import "@/styles/code-block.css"
+import { CopyButton } from "@/components/custom/general/CopyButton"
 
 export interface ConfigCodeBlockProps {
   code: unknown
@@ -71,7 +72,7 @@ export function ConfigCodeBlock({
           >
             <WrapText />
           </Button>
-          <CodeBlockCopyButton value={text} />
+          <CopyButton value={text} />
         </CodeBlockActions>
       </CodeBlockHeader>
       <CodeBlockContent wrap={wrapped} lineNumbers className={maxHeightClass}>

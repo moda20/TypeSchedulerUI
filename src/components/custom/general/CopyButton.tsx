@@ -55,6 +55,7 @@ export function CopyButton({
           className,
         )}
         onClick={handleCopy}
+        {...props}
       >
         {copied ? <Check /> : <Copy />}
         <span aria-live="polite" className="sr-only">

@@ -11,6 +11,7 @@ import NotificationServices from "@/features/system/notificationServices"
 import { EventLog } from "@/features/system/eventLog"
 import { JobEvents } from "@/features/system/JobEvents"
 import ApiKeys from "@/features/apiKeys/apiKeys"
+import MCPPage from "@/features/mcp/mcp"
 
 const router = createBrowserRouter([
   {
@@ -60,6 +61,11 @@ const router = createBrowserRouter([
         path: "/apiKeys",
         index: true,
         element: <ApiKeys />,
+      },
+      {
+        path: "/mcp",
+        index: true,
+        element: <MCPPage />,
       },
     ],
   },

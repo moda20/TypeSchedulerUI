@@ -65,6 +65,11 @@ export const routesList = [
         title: "API Keys",
         url: "/apiKeys",
       },
+      {
+        id: "mcp",
+        title: "MCP",
+        url: "/mcp",
+      },
     ],
   },
 ]

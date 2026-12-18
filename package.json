@@ -77,6 +77,7 @@
     "react-router": "^7.13.1",
     "react-router-dom": "^7.13.1",
     "recharts": "^2.15.1",
+    "shiki": "^4.6.1",
     "tailwind-merge": "^2.5.4",
     "tailwindcss-animate": "^1.0.7",
     "zod": "^4.1.7"

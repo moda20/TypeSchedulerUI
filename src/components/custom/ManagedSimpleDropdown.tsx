@@ -101,11 +101,13 @@ export function ManagedSimpleDropdown({
             className={cn(buttonProps?.className, "flex gap-2 items-center")}
           >
             <span>{inputPlaceholder}</span>
-            <span>
-              {selectedItems.length
-                ? "+" + selectedItems.filter(e => e.selected).length
-                : ""}
-            </span>
+            {multiSelect && (
+              <span>
+                {selectedItems.length
+                  ? "+" + selectedItems.filter(e => e.selected).length
+                  : ""}
+              </span>
+            )}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">

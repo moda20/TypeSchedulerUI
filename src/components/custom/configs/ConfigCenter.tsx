@@ -113,6 +113,17 @@ export function ConfigCenter({
             undoGroupRemoval={undoGroupRemoval}
           />
         )}
+        {activeView === "mcp" && (
+          <CustomPanel
+            configs={categorizedConfigs.mcp}
+            editMode={editMode}
+            addConfigItem={addConfigItem}
+            removeConfigItem={removeConfigItem}
+            updateConfigItem={updateConfigItem}
+            updateGroupTitle={updateGroupTitle}
+            undoGroupRemoval={undoGroupRemoval}
+          />
+        )}
       </motion.div>
     </AnimatePresence>
   )

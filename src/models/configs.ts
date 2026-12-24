@@ -23,8 +23,14 @@ export interface CategorizedConfigs {
   logging: ConfigItem[]
   notifications: ConfigItem[]
   custom: ConfigItem[]
+  mcp: ConfigItem[]
 }
 
 export type ConfigCategory = keyof CategorizedConfigs
 
-export type ConfigViewType = "system" | "logging" | "notifications" | "custom"
+export type ConfigViewType =
+  | "system"
+  | "logging"
+  | "notifications"
+  | "mcp"
+  | "custom"

@@ -4,6 +4,7 @@ import { Bell, FileText, Plus, Settings } from "lucide-react"
 import { useCallback } from "react"
 import { cn } from "@/lib/utils"
 import { ConfigViewType } from "@/models/configs"
+import { SiModelcontextprotocol } from "@icons-pack/react-simple-icons"
 
 interface ConfigAsideProps {
   activeView: ConfigViewType
@@ -30,10 +31,16 @@ const sidebarItems = [
     keyBinding: "meta+alt+3",
   },
   {
+    view: "mcp" as const,
+    icon: SiModelcontextprotocol,
+    label: "MCP (⌘⌥4)",
+    keyBinding: "meta+alt+4",
+  },
+  {
     view: "custom" as const,
     icon: Plus,
-    label: "Custom (⌘⌥4)",
-    keyBinding: "meta+alt+4",
+    label: "Custom (⌘⌥5)",
+    keyBinding: "meta+alt+5",
   },
 ]
 
